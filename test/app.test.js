@@ -106,3 +106,7 @@ test('password guessing is stopped; redirects stay on this site', async () => {
   for (let i = 0; i < 8; i += 1) await b.post('/login', { login: '9000000002', password: 'wrong guess here' });
   assert.match((await b.post('/login', { login: '9000000002', password: PW })).text, /Too many attempts/);
 });
+test('samples are really deleted after a day, and nothing else is', async () => {
+  await db.q(`update orgs set created_at=now()-interval '25 hours'`); await browser(s.port).get('/');
+  assert.deepEqual((await db.q('select name from orgs')).map((o) => o.name), ['Test Org']);
+});

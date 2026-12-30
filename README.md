@@ -2,7 +2,7 @@
 
 Activities, learners and donor money for the Ediverse Youth Foundation, a youth-run NGO in Delhi NCR.
 
-**Live:** https://ngo-impact-tracker-lime.vercel.app. Choose "Try it with sample data" to look around with made-up records.
+**Live:** https://ediverse-impact.vercel.app. Choose "Try it with sample data" to look around with made-up records.
 
 **Status, 30 December 2026:** new and working, built with AI assistance. It holds no real Ediverse figures yet.
 

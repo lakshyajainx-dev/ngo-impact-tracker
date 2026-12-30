@@ -11,7 +11,7 @@ export async function openDb(url = process.env.DATABASE_URL, dir = './.localdb')
     const { default: pg } = await import('pg');
     pg.types.setTypeParser(1082, (s) => s);            // dates stay as 2026-04-09
     pg.types.setTypeParser(1700, Number); pg.types.setTypeParser(20, Number);
-    const pool = new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 10_000 });
+    const pool = new pg.Pool({ connectionString: url.replace(/sslmode=(require|prefer|verify-ca)/, 'sslmode=verify-full'), max: 5, idleTimeoutMillis: 10_000 });
     pool.on('error', (e) => console.error('db idle', e.message));
     return { ...wrap((s, a) => pool.query(s, a)), script: (s) => pool.query(s), close: () => pool.end(),
       async tx(fn) {

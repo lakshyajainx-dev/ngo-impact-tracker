@@ -2,8 +2,10 @@
 import { randomUUID } from 'node:crypto';
 import { addDays, hashPassword, sha, today, token } from './core.js';
 
+export const clearSamples = (db) => db.q(`delete from orgs where demo and created_at < now() - interval '24 hours'`);
+
 export async function makeSample(db) {
-  await db.q(`delete from orgs where demo and created_at < now() - interval '24 hours'`);
+  await clearSamples(db);
   return db.tx(async (t) => {
     const id = async (sql, a) => (await t.one(`${sql} returning id`, a)).id, now = today();
     const org = await id(`insert into orgs(name,about,contact,slug,demo) values('Sample Foundation','Made-up organisation for trying the tracker.','hello@example.org',$1,true)`, [`sample-${token(6).toLowerCase()}`]);

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createApp, html, raw, Stop, Invalid, form, field, problems, sha, token, same, hashPassword, checkPassword, cleanLogin, checkNewPassword, today, addDays, day, when, isDate, isId, num, rupees, plural, text, list, limited, attempt, csv, whatsapp } from './core.js';
 import { METHODS, UNITS, PERIODS, LEVELS, range, yearGone, summarise, progress } from './figures.js';
 import { readSheet, number } from './import.js';
-import { makeSample } from './sample.js';
+import { makeSample, clearSamples } from './sample.js';
 
 const RANK = { volunteer: 0, coordinator: 1, admin: 2 };
 const ROLES = { volunteer: 'Volunteer: logs activities and takes the register', coordinator: 'Coordinator: also checks entries, manages learners and makes reports', admin: 'Admin: also manages the team, settings and exports' };
@@ -144,7 +144,7 @@ ${field(c, 'login', 'Mobile number or email', { attrs: 'autocomplete="username"'
     return out;
   }
   app.get('/', async (c) => {
-    if (!c.user) return loginPage(c);
+    if (!c.user) { await clearSamples(db); return loginPage(c); }
     const period = c.q.period in PERIODS ? c.q.period : 'fy', [from, to] = range(period), org = c.user.org_id;
     const [acts, kids, lv, todo, { programmes }] = await Promise.all([load(org, from, to), uniqueLearners(org, from, to), levelsOf(org, to), attention(c), lists(c)]);
     const s = summarise(acts), p = progress(lv), gone = yearGone();
