@@ -1,0 +1,11 @@
+{
+  "name": "ngo-impact-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A no-login activity log, dashboard and donor report for small NGOs. Data stays in the browser.",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node dev-server.mjs"
+  }
+}

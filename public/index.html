@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NGO impact tracker</title>
+<meta name="description" content="Log activities, see who you reached and what it cost, and print a donor report. Free, no login, and your data stays in your browser.">
+<meta name="theme-color" content="#4b1139">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#dashboard"><img src="icon.svg" alt="" width="30" height="30"> <span id="org">NGO impact tracker</span></a>
+    <nav aria-label="Sections">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#activities">Activities</a>
+      <a href="#report">Report</a>
+      <a href="#data">Your data</a>
+    </nav>
+  </div>
+</header>
+
+<p id="samplebar" hidden>You are looking at made-up sample activities. <button id="start" type="button">Clear them and start with yours</button></p>
+<noscript><p class="wrap">This tracker needs JavaScript turned on.</p></noscript>
+
+<main>
+  <section id="v-dashboard" hidden>
+    <div class="hero">
+      <div class="wrap">
+        <div class="filters">
+          <label>Period <select id="period"></select></label>
+          <label>Programme <select id="prog"></select></label>
+        </div>
+        <h1 id="finding"></h1>
+        <p id="finding2"></p>
+        <div id="chart" role="img"></div>
+      </div>
+    </div>
+    <div id="dash" class="wrap">
+      <dl id="figures"></dl>
+      <div class="two">
+        <div><h2>Programmes by people reached</h2><div id="progs"></div></div>
+        <div><h2>Where it happened</h2><div id="places"></div></div>
+      </div>
+      <div class="trust">
+        <h2 id="trusthead"></h2>
+        <div id="methods"></div>
+        <p>Donors ask how you counted. Sign-in sheets can be checked later; estimates cannot.</p>
+      </div>
+    </div>
+    <div id="empty" class="wrap" hidden>
+      <h2 id="emptyhead"></h2>
+      <p id="emptytext"></p>
+      <p><a class="btn" href="#activities">Log an activity</a> <a class="btn quiet" href="#data">Import a spreadsheet</a></p>
+    </div>
+  </section>
+
+  <section id="v-activities" class="wrap" hidden>
+    <h1>Activities</h1>
+    <div class="log">
+      <form id="form" novalidate autocomplete="off">
+        <h2 id="formhead">Log an activity</h2>
+        <p class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required></p>
+        <p class="field"><label for="f-programme">Programme</label><input id="f-programme" name="programme" list="l-prog" maxlength="80" required placeholder="Reading circles"></p>
+        <p class="field"><label for="f-place">Place</label><input id="f-place" name="place" list="l-place" maxlength="80" required placeholder="Ward 4 school"></p>
+        <p class="field"><label for="f-people">People reached</label><input id="f-people" name="people" inputmode="numeric" required></p>
+        <p class="field"><label for="f-method">How did you count?</label><select id="f-method" name="method"></select></p>
+        <div class="trio">
+          <p class="field"><label for="f-volunteers">Volunteers</label><input id="f-volunteers" name="volunteers" inputmode="numeric"></p>
+          <p class="field"><label for="f-hours">Hours each</label><input id="f-hours" name="hours" inputmode="decimal"></p>
+          <p class="field"><label for="f-spend">Spent (₹)</label><input id="f-spend" name="spend" inputmode="decimal"></p>
+        </div>
+        <p class="field"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="2" maxlength="500"></textarea><small>Leave out names, phone numbers and health details.</small></p>
+        <p class="actions"><button id="save" type="submit">Save activity</button> <button id="cancel" type="button" class="quiet" hidden>Cancel</button></p>
+        <datalist id="l-prog"></datalist><datalist id="l-place"></datalist>
+      </form>
+      <div>
+        <p class="field"><label for="q">Search</label><input id="q" type="search" placeholder="Programme, place, notes or date"></p>
+        <p id="count" aria-live="polite"></p>
+        <ul id="list"></ul>
+        <button id="more" type="button" class="quiet" hidden>Show more</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-report" class="wrap" hidden>
+    <div class="tools">
+      <label>Period <select id="rperiod"></select></label>
+      <button id="print" type="button">Print or save as PDF</button>
+      <button id="copy" type="button" class="quiet">Copy as text</button>
+    </div>
+    <article id="paper"></article>
+  </section>
+
+  <section id="v-data" class="wrap" hidden>
+    <h1>Your data</h1>
+    <p class="lead">Everything you log stays in this browser on this device. Nothing is sent to a server, so nobody else can see it. It also means a cleared browser loses it: download a backup every week.</p>
+    <div class="two">
+      <div>
+        <h2>Organisation</h2>
+        <p class="field"><label for="orgname">Name shown on reports</label><input id="orgname" maxlength="80"></p>
+        <h2>Back up</h2>
+        <p id="lastbackup"></p>
+        <p class="actions"><button id="backup" type="button">Download backup</button> <button id="csv" type="button" class="quiet">Export for Excel (CSV)</button></p>
+      </div>
+      <div>
+        <h2>Bring in a file</h2>
+        <p>Choose a volunteer's backup to add their activities to yours, or a CSV with columns for date, programme, place and people reached. Dates such as 9/4/2026 are read day first.</p>
+        <p class="field"><label for="file">Backup (.json) or spreadsheet (.csv)</label><input id="file" type="file" accept=".json,.csv,application/json,text/csv"></p>
+        <div id="result" role="status"></div>
+        <h2>Start over</h2>
+        <p class="actions"><button id="wipe" type="button" class="danger">Delete everything here</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Free and open source. <a href="https://github.com/lakshyajainx-dev/ngo-impact-tracker">Read the code</a>. Built with AI assistance.</p>
+</footer>
+
+<div id="toast" role="status" hidden><span></span> <button type="button">Undo</button></div>
+<dialog id="ask" aria-labelledby="askhead"><h2 id="askhead"></h2><p id="asktext"></p><p class="actions"><button id="yes" type="button" class="danger"></button> <button id="no" type="button" class="quiet">Cancel</button></p></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
