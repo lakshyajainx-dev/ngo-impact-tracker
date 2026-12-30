@@ -1,5 +1,7 @@
 # NGO impact tracker
 
+**Live:** https://ngo-impact-tracker-lime.vercel.app
+
 Small NGOs are asked the same question by every donor: how many people did you reach, and how do you know? The answer usually sits in several volunteers' notebooks. This tool turns a simple activity log into a dashboard and a printable donor report.
 
 **Status:** first version, December 2026. Not yet used by a working NGO. The activities you see on first open are made up.
