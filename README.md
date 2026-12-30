@@ -1,38 +1,45 @@
-# NGO impact tracker
+# Ediverse impact tracker
 
-**Live:** https://ngo-impact-tracker-lime.vercel.app
+Activities, learners and donor money for the Ediverse Youth Foundation, a youth-run NGO in Delhi NCR.
 
-Small NGOs are asked the same question by every donor: how many people did you reach, and how do you know? The answer usually sits in several volunteers' notebooks. This tool turns a simple activity log into a dashboard and a printable donor report.
+**Live:** https://ngo-impact-tracker-lime.vercel.app. Choose "Try it with sample data" to look around with made-up records.
 
-**Status:** first version, December 2026. Not yet used by a working NGO. The activities you see on first open are made up.
+**Status, 30 December 2026:** new and working, built with AI assistance. It holds no real Ediverse figures yet.
 
 ## What it does
 
-- **Log** each activity: date, programme, place, people reached, volunteers, hours and money spent.
-- **Record how people were counted**: sign-in sheet, headcount or estimate. The dashboard shows how much of the total could be checked.
-- **See** people reached by month, cost per person, and results by programme and place.
-- **Print** a donor report, or copy it as text.
-- **Import** a spreadsheet with its own column names. Bad rows are listed by number, never guessed.
-- **Merge** volunteers' backup files into one. The newest edit wins, and deleted activities stay deleted.
+- **Log an activity** in under a minute, on a phone, even with no signal. Entries wait on the phone and send themselves later.
+- **Take a class register** by ticking names, and record reading and maths levels using the steps of India's ASER survey.
+- **See what needs attention:** entries to check, children who stopped coming, donors overspent, goals behind.
+- **Make a donor report** for one donor, programme or period, ready to print.
+- **Public page** with checked totals only. Off until an admin turns it on.
 
-## Choices worth knowing
+## Rules behind the numbers
 
-- **No login and no server.** Data stays in the browser, and the site's security policy blocks the page from sending it anywhere. The cost: no live syncing between people, and clearing the browser deletes the data. Download backups.
-- **"People reached" means attendance.** Someone who came twice is counted twice, and the report says so.
-- **An unknown counting method becomes "estimate"**, the weakest claim.
-- **Financial years run April to March**, and dates such as 9/4/2026 are read day first.
+1. People are only added to people. Animals and items have their own totals.
+2. People reached means attendance. Children in class are counted once each, from the register. The two are never mixed.
+3. A second person must check each entry. Nobody can check their own.
+4. A child tested once proves nothing, so progress counts only children tested at least twice, and shows falls as well as rises.
+5. Every report says how people were counted.
+6. A child's name is kept only with a guardian's recorded consent, and can be erased without changing any total.
+
+## Limits
+
+- One organisation per installation, plus temporary samples.
+- No photo uploads; paste a link to a shared folder instead.
+- It sends no SMS or email. Invites and password links are shared by hand.
+- Figures are the organisation's own and are not audited.
 
 ## Run it
 
-Needs Node 20.11 or later. There is nothing to install.
+Needs Node 24.
 
-```bash
-npm run dev    # http://localhost:4310
+```
+npm ci
+npm run dev     # http://localhost:4310, with a database in a local folder
 npm test
 ```
 
-`public/logic.js` holds the rules and `test/` covers them. `public/app.js` draws the page.
+In production it needs `DATABASE_URL` (Postgres) and `SETUP_CODE_SHA256`, the SHA-256 of a code you choose. Open `/start` with that code to make the first admin.
 
-## How it was made
-
-Built with AI assistance (Claude), which wrote the code. MIT licence.
+There is no framework. `src/core.js` is the small engine, `src/app.js` the pages, `src/figures.js` the counting rules. Font: Anek Latin (SIL Open Font License).

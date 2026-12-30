@@ -1,3 +1,6 @@
-node_modules
-.vercel
+node_modules/
+.localdb/
+.vercel/
+.env*
+SETUP-CODE.txt
 .DS_Store

@@ -1,11 +1,22 @@
 {
   "name": "ngo-impact-tracker",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "A no-login activity log, dashboard and donor report for small NGOs. Data stays in the browser.",
+  "description": "Activity, learner and donor records for the Ediverse Youth Foundation",
   "scripts": {
+    "dev": "node server.js",
     "test": "node --test",
-    "dev": "node dev-server.mjs"
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
